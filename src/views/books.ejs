@@ -1,0 +1,42 @@
+<head>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<h1>Book Management</h1>
+
+<form action="/books" method="POST">
+    <input name="bookName" placeholder="Book name" required>
+    <button>Add</button>
+</form>
+
+<h2>Book List</h2>
+
+<div id="book-list">
+  <% books.forEach(book => { %>
+
+    <div>
+      <%= book.bookNo %>. <%= book.bookName %>
+
+      <!-- DELETE BUTTON -->
+      <form action="/books/delete/<%= book.bookNo %>" 
+            method="POST"
+            style="display:inline;">
+        <button type="submit">Delete</button>
+      </form>
+
+    </div>
+
+  <% }) %>
+</div>
+
+<h2>Search Books</h2>
+
+<form action="/books/search" method="GET">
+    <input
+        type="text"
+        name="name"
+        placeholder="Search book..."
+    />
+    <button type="submit">Search</button>
+</form>
+
+<a href="/">Home</a>
